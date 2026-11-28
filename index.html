@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="light">
+
+    <!-- ═══════════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <span class="header-icon" aria-hidden="true">💰</span>
+          <div>
+            <h1 class="header-title">Expense &amp; Budget Visualizer</h1>
+            <p class="header-subtitle">Track your daily spending with clarity</p>
+          </div>
+        </div>
+        <button
+          id="theme-toggle"
+          class="btn-theme"
+          aria-label="Toggle dark/light mode"
+          title="Toggle theme"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════ -->
+    <main class="app-main">
+
+      <!-- ── Row 1: Total Balance ── -->
+      <section class="card card--accent" aria-label="Total spending">
+        <p class="card-eyebrow">Total Spending</p>
+        <p class="balance-amount" id="total-balance">Rp 0</p>
+        <p class="card-hint">Sum of all recorded transactions</p>
+      </section>
+
+      <!-- ── Row 2: Two-column grid (form + chart) ── -->
+      <div class="grid-2">
+
+        <!-- Add Transaction Form -->
+        <section class="card" aria-label="Add transaction">
+          <h2 class="card-title">Add Transaction</h2>
+
+          <form id="transaction-form" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="item-name">Item Name</label>
+              <input
+                type="text"
+                id="item-name"
+                class="form-input"
+                placeholder="e.g. Lunch, Bus ticket…"
+                autocomplete="off"
+                maxlength="80"
+              />
+              <span class="form-error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="amount">Amount (IDR)</label>
+              <input
+                type="number"
+                id="amount"
+                class="form-input"
+                placeholder="e.g. 25000"
+                min="1"
+                step="any"
+              />
+              <span class="form-error" id="error-amount" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="category">Category</label>
+              <select id="category" class="form-select">
+                <option value="">— Select category —</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚌 Transport</option>
+                <option value="Fun">🎉 Fun</option>
+              </select>
+              <span class="form-error" id="error-category" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">
+              + Add Transaction
+            </button>
+
+          </form>
+        </section>
+
+        <!-- Spending Distribution Chart -->
+        <section class="card" aria-label="Spending distribution chart">
+          <h2 class="card-title">Spending Distribution</h2>
+          <div class="chart-wrapper" id="chart-wrapper">
+            <canvas id="expense-chart" aria-label="Pie chart of expenses by category"></canvas>
+            <p class="chart-empty" id="chart-empty">No data yet. Add a transaction to see the chart.</p>
+          </div>
+        </section>
+
+      </div><!-- /.grid-2 -->
+
+      <!-- ── Row 3: Monthly Summary ── -->
+      <section class="card" aria-label="Monthly summary">
+        <div class="section-header">
+          <h2 class="card-title">Monthly Summary</h2>
+          <div class="month-selector-wrap">
+            <label class="sr-only" for="month-select">Select month</label>
+            <select id="month-select" class="form-select form-select--sm">
+              <option value="">All Months</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="monthly-summary-content">
+          <p class="empty-state" id="monthly-empty">No transactions yet.</p>
+        </div>
+      </section>
+
+      <!-- ── Row 4: Transaction History ── -->
+      <section class="card" aria-label="Transaction history">
+        <div class="section-header">
+          <h2 class="card-title">Transaction History</h2>
+
+          <!-- Sort controls -->
+          <div class="sort-controls" role="group" aria-label="Sort transactions">
+            <span class="sort-label">Sort:</span>
+            <button class="btn btn--sort" data-sort="date-desc" aria-pressed="true">Latest</button>
+            <button class="btn btn--sort" data-sort="amount-desc" aria-pressed="false">Amount ↓</button>
+            <button class="btn btn--sort" data-sort="amount-asc"  aria-pressed="false">Amount ↑</button>
+            <button class="btn btn--sort" data-sort="category-asc"  aria-pressed="false">Cat A–Z</button>
+            <button class="btn btn--sort" data-sort="category-desc" aria-pressed="false">Cat Z–A</button>
+          </div>
+        </div>
+
+        <div class="transaction-list-wrap">
+          <ul class="transaction-list" id="transaction-list" aria-label="List of transactions">
+            <!-- populated by JS -->
+          </ul>
+          <p class="empty-state" id="list-empty">No transactions yet. Add one above!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="app-footer">
+      <p>Expense &amp; Budget Visualizer · CodingCamp 2024</p>
+    </footer>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Application logic -->
+    <script src="js/script.js"></script>
+
+  </body>
+</html>
